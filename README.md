@@ -1,16 +1,142 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
+Coffee Website – Personal Understanding Guide
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Project Structure
 
-## React Compiler
+public/images/ → All images: beans, bag, paper, cup, machine, textures, and coffee stream GIF.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+src/components/Hero.jsx → Main hero section with scroll animations.
 
-## Expanding the ESLint configuration
+src/components/Hero.css → Styling for hero section, beans, paper, machine, cup.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+src/components/Navbar.jsx → Navigation bar.
+
+src/components/Navbar.css → Navbar styling.
+
+src/App.jsx → Main app importing Hero and Navbar.
+
+src/main.jsx → Entry point for React/Vite.
+
+package.json → Project dependencies, mainly React, GSAP.
+
+
+
+---
+
+2. How the Page Works
+
+Hero Section Flow (Scroll Animations):
+
+1. Page Load:
+
+Heading (ESPRESSO), paragraph, and button fade in from bottom using GSAP timeline.
+
+
+
+2. Scrolling:
+
+Coffee beans move around and fade out (simulate scattering).
+
+Paper slides into the machine, slightly shrinks.
+
+Coffee stream fades in as paper reaches machine.
+
+Cup moves and scales to center, finalizing the espresso.
+
+
+
+
+All these animations use GSAP + ScrollTrigger:
+
+gsap.to(".cup", {
+  x: 1400,
+  y: 1310,
+  scale: 4.1,
+  scrollTrigger: { scrub: true }
+});
+
+> scrub: true makes animation follow scroll progress.
+
+
+
+
+---
+
+3. CSS Highlights
+
+.hero-left → Holds the main bag and scattered beans with absolute positions.
+
+.hero-content → Text block with heading, paragraph, and button.
+
+.section1 → Story section with machine, paper, cup, stream.
+
+Z-index is used to layer beans, paper, machine, and cup correctly.
+
+Fonts used: Rowdies for headings, Comic Neue and Quicksand for paragraphs.
+
+
+
+---
+
+4. Navbar
+
+Flexbox layout with logo, links, and buttons.
+
+Buttons: Login (dark brown) and Sign Up (light brown) with hover effects.
+
+
+
+---
+
+5. How Images Are Used
+
+All images live in public/images/.
+
+Accessed in React like:
+
+
+<img src="/images/bag.png" alt="Coffee Bag" />
+
+Beans are positioned with CSS absolute positions and moved with GSAP during scroll.
+
+
+
+---
+
+6. Key Concepts to Remember
+
+useRef → References DOM elements for GSAP animations.
+
+useEffect → Runs animations after component mounts.
+
+GSAP Timeline → Sequence animations smoothly.
+
+ScrollTrigger → Ties animations to scroll position.
+
+Positioning → Absolute positioning + z-index is key for layering animations.
+
+
+
+---
+
+7. How to Run (Quick Reminder)
+
+1. Open project folder in terminal.
+
+
+2. Install dependencies:
+
+
+
+npm install
+
+3. Start dev server:
+
+
+
+npm run dev
+
+4. Open http://localhost:5173 in browser.
+
+
